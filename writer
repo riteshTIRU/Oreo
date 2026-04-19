@@ -1,1 +1,69 @@
 
+event.py / epop.py / numerator.py
+↓
+Fetch BigQuery Data
+↓
+Apply Criterion Business Logic
+↓
+Return Decision + Evidence
+↓
+Composer
+↓
+Natural Language Response
+
+{
+  "criterion": "oreo",
+  "status": "eligible",
+  "rule": "Age between 18 and 75 for cancer",
+  "evidence": {
+      "age": 52,
+      "diagnosis": true
+  }
+}
+
+Business Logic Stays in Criterion File
+
+Because each criterion is different.
+
+Evidence Comes from BigQuery
+
+Trusted data source.
+
+Final Composer Gets Rich Inputs
+
+Can explain clearly.
+
+
+async def evaluate(state):
+    df = bq.run_query(sql, params)
+
+    found = len(df) > 0
+
+    return {
+        "criterion": "event",
+        "status": "compliant" if found else "non_compliant",
+        "evidence": {
+            "rows_found": len(df)
+        },
+        "reason_code": None if found else "MISSING_EVENT"
+    }
+
+
+
+
+| Need                | Tool                         |
+| ------------------- | ---------------------------- |
+| Frontend Hosting    | Firebase Hosting             |
+| Backend Runtime     | Cloud Run                    |
+| Container Storage   | Artifact Registry            |
+| API Security        | API Gateway + Cloud Armor    |
+| Sessions / Cache    | Memorystore Redis            |
+| Relational Metadata | Cloud SQL                    |
+| Analytics Data      | BigQuery                     |
+| LLM                 | Vertex AI                    |
+| Secrets             | Secret Manager               |
+| Monitoring          | Cloud Monitoring             |
+| Logs                | Cloud Logging                |
+| Tracing             | Cloud Trace                  |
+| CI/CD               | GitHub Actions / Cloud Build |
+| Cost Analytics      | Billing Export + BigQuery    |
