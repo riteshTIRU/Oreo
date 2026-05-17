@@ -1,0 +1,45 @@
+import pandas as pd
+import json
+
+def convert_multiple_excels_to_metadata(excel_paths: list, json_path: str):
+    # 1. Create the master dictionary outside the loop
+    metadata_dict = {}
+    
+    # 2. Loop through every file in your list
+    for excel_path in excel_paths:
+        print(f"Reading {excel_path}...")
+        
+        # Read the current Excel file
+        df = pd.read_excel(excel_path, sheet_name='Sheet1')
+        df = df.dropna(how='all')
+        
+        # 3. Add this file's rows into the master dictionary
+        for index, row in df.iterrows():
+            comp_id = str(row.get('component_id', '')).strip()
+            
+            if comp_id:
+                # Note: If two files have the exact same component_id, 
+                # the one in the later file will overwrite the earlier one.
+                metadata_dict[comp_id] = {
+                    "description": str(row.get('description', '')).strip(),
+                    "comment": str(row.get('comment', '')).strip(),
+                    "table_name": str(row.get('table_name', '')).strip()
+                }
+                
+    # 4. Save the combined dictionary to JSON once at the very end
+    with open(json_path, 'w', encoding='utf-8') as f:
+        json.dump(metadata_dict, f, indent=4)
+        
+    print(f"✅ Successfully combined {len(excel_paths)} files!")
+    print(f"✅ Total components saved to {json_path}: {len(metadata_dict)}")
+
+# --- EXECUTION ---
+# Just list all your measure files here
+my_files = [
+    'cbp_tables.xlsx', 
+    'wcc_tables.xlsx', 
+    'eed_tables.xlsx'
+]
+
+# Run the converter
+convert_multiple_excels_to_metadata(my_files, 'metadata.json')
