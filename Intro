@@ -1,0 +1,13 @@
+Hi, I'm Ritesh. I'm currently working as a GenAI Engineer at EXL Service, where I work on Python-based backend development and Generative AI applications in the healthcare domain.
+
+My work involves developing REST APIs using FastAPI and contributing to a healthcare analytics assistant that uses Google ADK, Gemini on Vertex AI, natural-language-to-SQL workflows with BigQuery, and RAG for retrieving information from healthcare specifications.
+
+I've also worked on enterprise authentication using PingFederate and OpenID Connect. 
+One of the challenges I investigated involved repeated login redirects caused by token expiry. 
+I worked on server-side token refresh handling within a Backend-for-Frontend architecture using HttpOnly cookies.
+
+Alongside my professional work, I collaborated with a teammate on CareAudit.AI, a proof of concept for AI-assisted clinical audits and utilization management. It explores clinical NLP models such as ClinicalBERT and BioBERT, LangGraph-based workflows, and RAG to support clinical evidence review.
+
+I have a Master's degree in Computer Applications from NIT Raipur, and I've also earned the Claude Certified Architect – Foundations certification.
+
+I'm looking to grow further as a GenAI Engineer, particularly in backend engineering, LLM applications, retrieval systems, and agentic workflows.
