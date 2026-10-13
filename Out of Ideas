@@ -1,0 +1,17 @@
+Measure Simulator 
+If a patient is 55 years old with these clinical records, would they satisfy the CBP numerator?”
+The chatbot accepts a hypothetical patient profile and evaluates it against a selected measure's structured criteria.
+Why it's valuable: Measure teams can test scenarios and understand why a record might be eligible, excluded, or missing evidence.
+Implementation: Structured patient input → deterministic rule evaluator → LLM explanation with specification references.
+
+Option A — Dependency & Impact Analyzer
+Helps developers understand which measures and workflows may be affected by changes to SQL, value sets, schemas, or specifications.
+Best for: reducing manual change analysis.
+
+Option B — Measure Logic Regression Testing
+Automatically checks whether changes to measure logic introduce unexpected differences in known test scenarios.
+Best for: improving engineering reliability.
+
+Option C — Schema Drift Monitor
+Detects upstream BigQuery changes and identifies potentially affected chatbot workflows before failures spread.
+Best for: preventing avoidable production issues.
